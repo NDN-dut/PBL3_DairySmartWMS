@@ -1,0 +1,58 @@
+﻿@model IEnumerable<DairySmartWMS.Models.Product>
+
+@{
+    ViewData["Title"] = "Quản lý Sản phẩm";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="fw-bold">📦 Danh sách Sản phẩm</h3>
+    <button class="btn btn-primary"><i class="bi bi-plus-lg"></i> Thêm Mới</button>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>SKU</th>
+                    <th>Tên Sản Phẩm</th>
+                    <th>Đơn Vị</th>
+                    <th>Bảo Quản</th>
+                    <th>Tồn Tối Thiểu</th>
+                    <th>Hành Động</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td><span class="badge bg-secondary">@item.SKU</span></td>
+                        <td class="fw-bold">@item.ProductName</td>
+                        <td>@item.Unit</td>
+                        <td>
+                            @if (item.StorageReq == "AMBIENT")
+                            {
+                                <span class="badge bg-success">Ngăn Thường</span>
+                            }
+                            else if (item.StorageReq == "CHILLED")
+                            {
+
+                                <span class="badge bg-info text-dark">Ngăn Mát</span>
+                            }
+                            else
+                            {
+
+                                <span class="badge bg-primary">Ngăn Đông</span>
+                            }
+                        </td>
+                        <td class="text-danger fw-bold">@item.MinStock</td>
+                        <td>
+                            <button class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></button>
+                            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

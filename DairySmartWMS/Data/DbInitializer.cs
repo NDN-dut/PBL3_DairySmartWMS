@@ -6,6 +6,7 @@ namespace DairySmartWMS.Data
     {
         public static void Initialize(ApplicationDbContext context)
         {
+            
             // Kiểm tra xem Database đã có Sản phẩm nào chưa
             if (context.Products.Any())
             {
@@ -84,6 +85,43 @@ namespace DairySmartWMS.Data
             }
             context.Stocks.AddRange(stocks);
             context.SaveChanges();
+
+            // 5. Tạo đơn mua hàng mẫu (Purchase Orders)
+            if (!context.PoHeaders.Any())
+            {
+
+                var sup = context.Partners.FirstOrDefault(p => p.Type == "SUPPLIER");
+                var product1 = context.Products.FirstOrDefault(p => p.SKU == "VN-MILK-0001");
+                var product2 = context.Products.FirstOrDefault(p => p.SKU == "VN-MILK-0002");
+
+                var poHeader = new PoHeader
+                {
+                    PartnerID = sup.PartnerID,
+                    OrderDate = DateTime.Now.AddDays(-2),
+                    Status = "NEW" // Trạng thái 'NEW' để nhân viên kho có thể chọn nhập
+                };
+                context.PoHeaders.Add(poHeader);
+                context.SaveChanges();
+
+                context.PoDetails.AddRange(
+                    new PoDetail { PO_ID = poHeader.PO_ID, ProductID = product1.ProductID, QtyOrdered = 100 },
+                    new PoDetail { PO_ID = poHeader.PO_ID, ProductID = product2.ProductID, QtyOrdered = 200 }
+                );
+
+                // Tạo thêm một PO khác cho phong phú
+                var poHeader2 = new PoHeader
+                {
+                    PartnerID = sup.PartnerID,
+                    OrderDate = DateTime.Now.AddDays(-1),
+                    Status = "NEW"
+                };
+                context.PoHeaders.Add(poHeader2);
+                context.SaveChanges();
+
+                context.PoDetails.Add(new PoDetail { PO_ID = poHeader2.PO_ID, ProductID = product1.ProductID, QtyOrdered = 500 });
+
+                context.SaveChanges();
+            }
         }
     }
 }

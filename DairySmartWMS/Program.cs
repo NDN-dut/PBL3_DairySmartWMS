@@ -13,7 +13,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 
 // Đăng ký Service
 builder.Services.AddScoped<DairySmartWMS.Services.IProductService, DairySmartWMS.Services.ProductService>();
-
+builder.Services.AddScoped< DairySmartWMS.Services.IInboundService, DairySmartWMS.Services.InBoundService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

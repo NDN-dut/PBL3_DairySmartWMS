@@ -1,0 +1,65 @@
+﻿@model DairySmartWMS.ViewModel.ReceiptSubmitModel
+
+@{
+    ViewData["Title"] = "Thực hiện Nhập Kho";
+}
+
+<div class="mb-3">
+    <a href="/Inbound" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> Quay lại</a>
+</div>
+
+<h3 class="fw-bold text-success mb-4">📦 Phiếu Nhập Kho (Đơn: PO-@Model.PO_ID.ToString("D4"))</h3>
+<h5 class="text-muted mb-4">Nhà cung cấp: @ViewBag.SupplierName</h5>
+
+<form asp-action="Receive" method="post">
+    <input type="hidden" asp-for="PO_ID" />
+    <input type="hidden" asp-for="EmpID" />
+
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <table class="table align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Tên Sản Phẩm</th>
+                        <th>SL Đặt</th>
+                        <th>Số Lô (Batch)</th>
+                        <th>Ngày SX</th>
+                        <th>Hạn Dùng (FEFO)</th>
+                        <th>SL Thực Nhận</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < Model.Items.Count; i++)
+                    {
+                        <tr>
+                            <td class="fw-bold text-primary">
+                                @Model.Items[i].ProductName
+                                <input type="hidden" asp-for="Items[i].ProductID" />
+                                <input type="hidden" asp-for="Items[i].ProductName" />
+                            </td>
+                            <td>@Model.Items[i].ExpectedQty</td>
+                            <td>
+                                <input asp-for="Items[i].BatchNo" class="form-control form-control-sm" required placeholder="LOT-..." />
+                            </td>
+                            <td>
+                                <input asp-for="Items[i].MfgDate" type="date" class="form-control form-control-sm" required />
+                            </td>
+                            <td>
+                                <input asp-for="Items[i].ExpDate" type="date" class="form-control form-control-sm" required />
+                            </td>
+                            <td>
+                                <input asp-for="Items[i].QtyReceived" type="number" class="form-control form-control-sm" required min="1" />
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="text-end">
+        <button type="submit" class="btn btn-success btn-lg fw-bold px-5">
+            <i class="bi bi-save"></i> Xác Nhận Nhập Kho
+        </button>
+    </div>
+</form>

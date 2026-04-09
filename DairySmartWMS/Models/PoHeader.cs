@@ -17,5 +17,7 @@ namespace DairySmartWMS.Models
 
         [StringLength(20)]
         public string Status { get; set; }
+       
+        public virtual ICollection<PoDetail> PoDetails { get; set; } = new List<PoDetail>();// trỏ ngược mối quan hệ 1-n
     }
 }
